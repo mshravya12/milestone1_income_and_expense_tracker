@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinSync — Income &amp; Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" aria-label="Primary Sidebar">
+      <div class="sidebar-brand">
+        <a href="#dashboard-overview" class="brand-link" aria-label="FinSync Home">
+          <span class="brand-mark" aria-hidden="true">FS</span>
+          <span class="brand-name">FinSync</span>
+        </a>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a
+              href="#dashboard-overview"
+              id="nav-dashboard"
+              class="nav-link active"
+              data-section="dashboard"
+              aria-current="page"
+            >
+              Dashboard
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              href="#recent-transactions-section"
+              id="nav-transactions"
+              class="nav-link"
+              data-section="transactions"
+            >
+              Transactions
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              href="#"
+              id="nav-analytics"
+              class="nav-link"
+              data-section="analytics"
+              aria-disabled="true"
+              title="Analytics (Coming soon)"
+            >
+              Analytics
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              href="#"
+              id="nav-settings"
+              class="nav-link"
+              data-section="settings"
+              aria-disabled="true"
+              title="Settings (Coming soon)"
+            >
+              Settings
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Dashboard Header -->
+      <header class="dashboard-header">
+        <div class="header-greeting">
+          <h1 id="welcome-message">Welcome back to FinSync</h1>
+          <p class="header-date">
+            Today: <time id="current-date"></time>
+          </p>
+        </div>
+
+        <div class="header-actions" role="group" aria-label="Dashboard Actions">
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="btn-secondary"
+            aria-label="Toggle color theme"
+            aria-pressed="false"
+          >
+            Toggle Theme
+          </button>
+          <button
+            type="button"
+            id="export-csv-btn"
+            class="btn-secondary"
+            aria-label="Export transactions as CSV"
+          >
+            Export CSV
+          </button>
+        </div>
+      </header>
+
+      <main id="dashboard-overview" class="dashboard-main">
+        <!-- Financial Summary Cards -->
+        <section id="summary-section" class="summary-section" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Financial Overview</h2>
+
+          <div class="summary-grid">
+            <article class="summary-card income-card" aria-label="Total Income">
+              <h3>Total Income</h3>
+              <p id="total-income" class="summary-amount" aria-live="polite">₹0.00</p>
+            </article>
+
+            <article class="summary-card expense-card" aria-label="Total Expenses">
+              <h3>Total Expenses</h3>
+              <p id="total-expenses" class="summary-amount" aria-live="polite">₹0.00</p>
+            </article>
+
+            <article class="summary-card balance-card" aria-label="Current Balance">
+              <h3>Current Balance</h3>
+              <p id="current-balance" class="summary-amount" aria-live="polite">₹0.00</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Add / Edit Transaction Form -->
+        <section id="add-transaction-section" class="transaction-form-section" aria-labelledby="form-heading">
+          <h2 id="form-heading">Add Transaction</h2>
+
+          <form id="transaction-form" class="transaction-form" aria-describedby="form-error-message">
+            <input type="hidden" id="transaction-id" name="transactionId" value="" />
+
+            <div
+              id="form-error-message"
+              class="form-error"
+              role="alert"
+              aria-live="assertive"
+              aria-atomic="true"
+            ></div>
+
+            <div class="form-group">
+              <label for="transaction-description">Description</label>
+              <input
+                type="text"
+                id="transaction-description"
+                name="description"
+                placeholder="e.g., Monthly salary, Grocery shopping"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="transaction-amount">Amount (₹)</label>
+              <input
+                type="number"
+                id="transaction-amount"
+                name="amount"
+                min="0.01"
+                step="0.01"
+                placeholder="0.00"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="transaction-type">Type</label>
+              <select id="transaction-type" name="type" required>
+                <option value="">Select type</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="transaction-category">Category</label>
+              <select id="transaction-category" name="category" required>
+                <option value="">Select category</option>
+                <option value="salary">Salary</option>
+                <option value="freelance">Freelance</option>
+                <option value="investments">Investments</option>
+                <option value="food">Food &amp; Dining</option>
+                <option value="housing">Housing &amp; Utilities</option>
+                <option value="transportation">Transportation</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="shopping">Shopping</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="transaction-date">Date</label>
+              <input
+                type="date"
+                id="transaction-date"
+                name="date"
+                required
+              />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="submit-transaction-btn" class="btn-primary">
+                Add Transaction
+              </button>
+              <button type="reset" id="reset-form-btn" class="btn-secondary">
+                Clear
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Recent Transactions & Filters -->
+        <section id="recent-transactions-section" class="transactions-section" aria-labelledby="transactions-heading">
+          <div class="section-header">
+            <h2 id="transactions-heading">Recent Transactions</h2>
+          </div>
+
+          <!-- Search and Filter Controls -->
+          <div class="transactions-controls" role="search" aria-label="Search and filter transactions">
+            <div class="control-group">
+              <label for="search-transactions">Search</label>
+              <input
+                type="search"
+                id="search-transactions"
+                name="search"
+                placeholder="Search by description..."
+                aria-label="Search transactions by description"
+              />
+            </div>
+
+            <div class="control-group">
+              <label for="filter-type">Type</label>
+              <select id="filter-type" name="filterType" aria-label="Filter transactions by type">
+                <option value="all">All Types</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="filter-category">Category</label>
+              <select id="filter-category" name="filterCategory" aria-label="Filter transactions by category">
+                <option value="all">All Categories</option>
+                <option value="salary">Salary</option>
+                <option value="freelance">Freelance</option>
+                <option value="investments">Investments</option>
+                <option value="food">Food &amp; Dining</option>
+                <option value="housing">Housing &amp; Utilities</option>
+                <option value="transportation">Transportation</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="shopping">Shopping</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Transactions Table -->
+          <div class="table-container">
+            <table id="transactions-table" class="transactions-table" aria-labelledby="transactions-heading">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Description</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Amount (₹)</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="transactions-table-body" aria-live="polite"></tbody>
+            </table>
+          </div>
+
+          <!-- Reusable Row Template for Dynamic Rendering -->
+          <template id="transaction-row-template">
+            <tr>
+              <td data-field="date"></td>
+              <td data-field="description"></td>
+              <td data-field="category"></td>
+              <td data-field="type"></td>
+              <td data-field="amount"></td>
+              <td class="action-buttons">
+                <button
+                  type="button"
+                  class="btn-edit"
+                  data-action="edit"
+                  aria-label="Edit transaction"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  class="btn-delete"
+                  data-action="delete"
+                  aria-label="Delete transaction"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+          </template>
+
+          <!-- Empty State Message -->
+          <div id="empty-state" class="empty-state" role="status" aria-live="polite">
+            <p>No transactions found. Add a new income or expense using the form above.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>&copy; 2026 FinSync. All rights reserved.</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
